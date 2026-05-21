@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú del Bar</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0ece6;
+    --negro: #2b2825;
+    --naranja: #7a6a5a;
+    --naranja-claro: #9a8a7a;
+    --verde: #5a6a5a;
+    --crema: #faf8f5;
+    --gris: #9a9490;
+    --linea: rgba(28,26,23,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--negro);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--naranja);
+    color: var(--crema);
+    text-align: center;
+    padding: 10px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 48px 28px 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 16px;
+    border-bottom: 2px solid var(--negro);
+    max-width: 860px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards 0.1s;
+  }
+
+  .hero-left {}
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--verde);
+    color: var(--crema);
+    font-size: 0.65rem;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 14px;
+    border-radius: 2px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 10vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -2px;
+    color: var(--negro);
+  }
+
+  .hero h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--naranja);
+    letter-spacing: -1px;
+  }
+
+  .hero-right {
+    text-align: right;
+    padding-bottom: 6px;
+  }
+
+  .hero-right p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+
+  /* ── MENU ── */
+  .menu-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 28px 80px;
+  }
+
+  /* ── SECCION ── */
+  .seccion {
+    padding-top: 42px;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+  }
+  .seccion:nth-child(1) { animation-delay: 0.3s; }
+  .seccion:nth-child(2) { animation-delay: 0.5s; }
+  .seccion:nth-child(3) { animation-delay: 0.7s; }
+
+  .seccion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--negro);
+  }
+
+  .seccion-titulo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--negro);
+  }
+
+  .seccion-emoji {
+    font-size: 1.1rem;
+  }
+
+  /* ── ITEM ── */
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--linea);
+    gap: 16px;
+    transition: background 0.15s;
+  }
+
+  .item:hover {
+    background: rgba(232,93,38,0.04);
+    padding-left: 6px;
+    padding-right: 6px;
+    margin: 0 -6px;
+    border-radius: 4px;
+  }
+
+  .item-info { flex: 1; }
+
+  .item-nombre {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.4rem;
+    color: var(--negro);
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .item-desc {
+    font-size: 0.78rem;
+    color: var(--gris);
+    margin-top: 2px;
+    font-weight: 300;
+    letter-spacing: 0.2px;
+  }
+
+  .item-precio {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--naranja);
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--naranja);
+    flex-shrink: 0;
+    display: inline-block;
+  }
+  .dot.verde { background: var(--verde); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--negro);
+    color: var(--crema);
+    text-align: center;
+    padding: 28px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    line-height: 2;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards 1s;
+  }
+
+  .footer span {
+    color: var(--naranja-claro);
+  }
+
+  .subseccion-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 4px;
+  }
+
+  .subseccion-titulo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gris);
+    white-space: nowrap;
+  }
+
+  .subseccion-line {
+    flex: 1;
+    height: 1px;
+    background: var(--linea);
+  }
+
+  .lang-divider {
+    max-width: 860px;
+    margin: 20px auto 0;
+    padding: 0 28px;
+  }
+
+  .lang-divider-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 0 0;
+    border-top: 2px solid var(--negro);
+  }
+
+  .lang-line {
+    flex: 1;
+    height: 1px;
+    background: var(--linea);
+  }
+
+  .lang-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gris);
+    white-space: nowrap;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 500px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .menu-wrapper { padding: 0 20px 60px; }
+    .hero { padding: 36px 20px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Solo efectivo · Horario de recreos</div>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Temporada 25/26</div>
+    <h1>Menú<br><em>del Bar</em></h1>
+  </div>
+  <div class="hero-right">
+    <p>Comida de<br>verdad, rápida<br>y sin rollos</p>
+  </div>
+</div>
+
+<div class="menu-wrapper">
+
+  <!-- COMIDA -->
+  <div class="seccion">
+    <div class="seccion-header">
+      <span class="seccion-titulo">Comida</span>
+      <span class="seccion-emoji">🍽️</span>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Patatas Fritas</div>
+      </div>
+      <div class="item-precio">1,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Sandwich Mixto</div>
+      </div>
+      <div class="item-precio">1,50 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Pastel de Arroz</div>
+      </div>
+      <div class="item-precio">1,50 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Cookies</div>
+      </div>
+      <div class="item-precio">1,00 €</div>
+    </div>
+
+    <!-- SUB: PINTXOS -->
+    <div class="subseccion-header">
+      <span class="subseccion-titulo">Pintxos</span>
+      <div class="subseccion-line"></div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Pintxo de Tortilla</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Pintxo de Jamón</div>
+      </div>
+      <div class="item-precio">1,80 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Otros Pintxos</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+  </div>
+
+  <!-- BEBIDAS -->
+  <div class="seccion">
+    <div class="seccion-header">
+      <span class="seccion-titulo">Bebidas</span>
+      <span class="seccion-emoji">🥤</span>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot verde"></span> Agua</div>
+      </div>
+      <div class="item-precio">1,20 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Coca-Cola Zero</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Coca-Cola</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Fanta</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Café</div>
+      </div>
+      <div class="item-precio">1,20 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot verde"></span> Zumos</div>
+      </div>
+      <div class="item-precio">1,50 €</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- LANGUAGE DIVIDER -->
+<div class="lang-divider">
+  <div class="lang-divider-inner">
+    <div class="lang-line"></div>
+    <span class="lang-label">English Menu</span>
+    <div class="lang-line"></div>
+  </div>
+</div>
+
+<div class="menu-wrapper">
+
+  <!-- FOOD -->
+  <div class="seccion">
+    <div class="seccion-header">
+      <span class="seccion-titulo">Food</span>
+      <span class="seccion-emoji">🍽️</span>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Chips</div>
+      </div>
+      <div class="item-precio">1,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Mixed Sandwich</div>
+      </div>
+      <div class="item-precio">1,50 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Rice Cake</div>
+      </div>
+      <div class="item-precio">1,50 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Cookies</div>
+      </div>
+      <div class="item-precio">1,00 €</div>
+    </div>
+
+    <!-- SUB: PINTXOS -->
+    <div class="subseccion-header">
+      <span class="subseccion-titulo">Pintxos</span>
+      <div class="subseccion-line"></div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Omelette Pintxo</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Ham Pintxo</div>
+      </div>
+      <div class="item-precio">1,80 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Other Pintxos</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+  </div>
+
+  <!-- DRINKS -->
+  <div class="seccion">
+    <div class="seccion-header">
+      <span class="seccion-titulo">Drinks</span>
+      <span class="seccion-emoji">🥤</span>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot verde"></span> Water</div>
+      </div>
+      <div class="item-precio">1,20 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Coca-Cola Zero</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Coca-Cola</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Fanta</div>
+      </div>
+      <div class="item-precio">2,00 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot"></span> Coffee</div>
+      </div>
+      <div class="item-precio">1,20 €</div>
+    </div>
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre"><span class="dot verde"></span> Juices</div>
+      </div>
+      <div class="item-precio">1,50 €</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Los beneficios van al <span>viaje de fin de curso</span> — gracias por apoyarnos ♥
+</div>
+
+</body>
+</html>
